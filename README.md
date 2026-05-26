@@ -62,6 +62,26 @@ java -jar target/groqchat-0.0.1-SNAPSHOT.jar
 - The controller used is `com.example.groqchat.controller.AiController` which forwards the prompt to the configured `ChatClient`.
 - The project targets Java 21 (see `pom.xml`).
 
+### DTO
+
+- The request DTO is `ChatRequest`, defined as a Java record in `src/main/java/com/example/groqchat/dto/ChatRequest.java`.
+- The record is simple and looks like:
+
+```java
+public record ChatRequest(String userInput) {
+
+}
+```
+
+- `AiController` accepts a `@RequestBody ChatRequest` for the `/ai/chat` endpoint and reads `userInput` to build the prompt.
+
+### Spring AI integration
+
+- This project uses Spring AI's `ChatClient` (provided by `spring-ai-starter-model-openai`) to send prompts to the model.
+- `AiController` receives the JSON payload and uses a `ChatClient.Builder` to build a `ChatClient` instance.
+- Key properties live under `spring.ai.openai.*` (see `application.example.yaml`). The API key can be provided via `spring.ai.openai.api-key` or the environment variable `SPRING_AI_OPENAI_API_KEY`.
+- The `ChatClient` builder and model options (model id, temperature, base-url) are configured via Spring properties shown in `application.example.yaml`.
+
 ## Tests
 
 Run tests with:
