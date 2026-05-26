@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: groqchat
+
+  ai:
+    openai:
+      api-key: your-groq-api-key-here
+      base-url: https://api.groq.com/openai
+
+      chat:
+        options:
+          model: openai/gpt-oss-120b
+          temperature: 0.7
+
+server:
+  port: 4000
